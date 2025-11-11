@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/otp/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+import "otp/dtos/transit_feed.proto";
+
+message BuildConfig {
+    string name = 1;
+    repeated TransitFeed transitFeeds = 2;
+}
+
+enum Status {
+    BUILD_STATUS_UNSPECIFIED = 0;
+    COMPLETED = 1;
+    SCHEDULED = 2;
+    RUNNING = 3;
+    PENDING = 4;
+    FAILED = 5;
+    STOPPED = 6;
+    OFF = 7;
+}
+
+message Build {
+    int32 id = 1;
+    string name = 2;
+    google.protobuf.Timestamp startDate = 3;
+    google.protobuf.Timestamp endDate = 4;
+    Status status = 5;
+    string logs = 6;
+    repeated TransitFeed transitFeeds = 7;
+    string configurations = 8;
+    google.protobuf.Timestamp created_at = 9;
+    google.protobuf.Timestamp updated_at = 10;
+    string user = 11;
+    string tenant = 12;
+}

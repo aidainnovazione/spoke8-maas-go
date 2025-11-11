@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package user_token;
+
+option go_package = "internal/notification-manager/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message UserToken {
+  string user = 1;
+  string tenant = 2;
+  string token = 3;
+  string platform = 4;
+  google.protobuf.Timestamp created_at = 5;
+}

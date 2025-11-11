@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/otp/proto/pb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "otp/dtos/build.proto";
+
+service OTPBuilderService {
+    // POST
+    rpc CreateBuild (BuildConfig) returns (BuildResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/build"
+            body: "*"
+        };
+    }
+
+    // POST
+    rpc StartBuild (StartBuildRequest) returns (BuildResponse) {
+       option (google.api.http) = {
+            post: "/api/v1/build/{id}/start"
+            body: "*"
+        };
+    }
+
+    // POST
+     rpc StopBuild (StopBuildRequest) returns (BuildResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/build/{id}/stop"
+            body: "*"
+        };
+    }
+
+    // GET
+    rpc GetBuild (BuildRequest) returns (BuildResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/build/{id}"
+        };
+    }
+
+    // GET
+    rpc ListBuilds (google.protobuf.Empty) returns (ListBuildsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/builds"
+        };
+    }
+
+    // PUT
+    rpc UpdateBuild (UpdateBuildRequest) returns (BuildResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/build/{id}"
+            body: "*"
+        };
+    }
+
+    // DELETE
+     rpc DeleteBuild (DeleteBuildRequest) returns (DeleteBuildResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/build/{id}"
+        };
+    }
+}
+
+message BuildRequest {
+    int32 id = 1;
+}
+
+message BuildResponse {
+    Build build = 1;
+    string message = 2;
+}
+
+message ListBuildsResponse {
+    repeated Build builds = 1;
+    string message = 2;
+}
+
+message UpdateBuildRequest {
+    int32 id = 1;
+    Build build = 2;
+}
+
+message DeleteBuildRequest {
+    int32 id = 1;
+}
+
+message DeleteBuildResponse {
+    string message = 1;
+}
+
+message StartBuildRequest {
+    int32 id = 1;
+}
+
+message StopBuildRequest {
+    int32 id = 1;
+}

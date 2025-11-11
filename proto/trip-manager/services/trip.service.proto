@@ -1,0 +1,138 @@
+syntax = "proto3";
+
+package trip;
+
+option go_package = "internal/trip-manager/proto/pb";
+
+import "trip-manager/dtos/search.proto";
+import "trip-manager/dtos/itinerary.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service TripService {
+  rpc RegisterTrip (RegisterTripRequest) returns (RegisterTripResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/trip"
+      body: "*"
+    };
+  }
+
+  rpc GetTrip (TripRequest) returns (TripResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/trip/{id}"
+    };
+  }
+
+  rpc ListActiveTrips (ListTripsRequest) returns (ListTripsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/trips/active"
+    };
+  }
+
+  rpc ListHistoryTrips (ListHistoryTripsRequest) returns (ListTripsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/trips/history"
+    };
+  }
+  
+  rpc UpdateTrip (UpdateTripRequest) returns (UpdateTripResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/trip/{id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteTrip (EndTripRequest) returns (EndTripResponse) {
+    option (google.api.http) = {
+      delete: "/api/v1/trip/{id}"
+    };
+  }
+
+  rpc CreateSearch (SaveSearchRequest) returns (SaveSearchResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/search"
+      body: "*"
+    };
+  }
+
+  rpc LastSearches (LastSearchRequest) returns (LastSearchResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/search"
+    };
+  }
+}
+
+message RegisterTripRequest {
+  Itinerary itinerary = 1;
+}
+
+message TripRequest {
+    int32 id = 1;
+}
+
+message ListTripsRequest {
+    int32 limit = 1;
+    int32 offset = 2;
+}
+
+message ListHistoryTripsRequest {
+    int32 limit = 1;
+    int32 offset = 2;
+    string date = 3;
+}
+
+message UpdateTripRequest {
+  int32 id = 1;
+  Itinerary itinerary = 2;
+}
+
+message EndTripRequest {
+  int32 id = 1;
+  google.protobuf.Timestamp fineViaggioTime = 2;
+}
+
+message RegisterTripResponse {
+  Result result = 1;
+  string message = 2;
+}
+
+message TripResponse {
+    Itinerary itinerary = 1;
+}
+
+message ListTripsResponse {
+    repeated Itinerary itineraries = 1;
+}
+
+message UpdateTripResponse {
+  Result result = 1;
+  string message = 2;
+}
+
+message EndTripResponse {
+  Result result = 1;
+  string message = 2;
+}
+
+message SaveSearchRequest {
+  TripSearch search = 1;
+}
+
+message SaveSearchResponse {
+  Result result = 1;
+  string message = 2;
+}
+
+message LastSearchRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+message LastSearchResponse {
+ repeated TripSearch search = 1;
+}
+
+message Result {
+  string exitCode = 1;
+  string text = 2;
+}

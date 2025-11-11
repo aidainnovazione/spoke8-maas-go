@@ -1,0 +1,62 @@
+service:
+  host: ""
+  port: 9096
+  grpcPort: 9097
+  openMsg: "MAAS go Server Started!"
+  delayThreshold: 30
+
+
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/trip-manager.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+database:
+  type: "postgres"
+  host: "localhost"
+  port: "5438"
+  username: "postgres"
+  password: "postgres"
+  database: "trip_manager_db"
+
+authentication:
+  enabled: true
+  jwksUrl: "http://identity.dev.aida-labs.it/.well-known/jwks"
+  usernameClaim: "name"
+  tenantClaim: "owner"
+  rolesClaim: "roles"
+  skipUrls: ["/healh", "/swagger"]
+
+dsrm:
+  enable: true
+  url: "https://api.apps.dsrm-stage.it/gestioneviaggiservice/v3/viaggi"
+  authUrl: "https://auth.apps.dsrm-stage.it/auth/realms/mit-dsrm/protocol/openid-connect/token"
+  clientId: "6e928417"
+  clientSecret: "rgptity3y4uj9a279eoe2ggnk593po0s"
+  paths:
+    registerTrip: "/registraViaggio"
+    updateTrip: "/aggiornaViaggio"
+    endTrip: "/terminaViaggio"
+  napVersion: "1.2.34"
+  thresholdSignaling: "5"
+  travelerId: "ITF33_23456"
+  travelerType: "15NA26306306980127CNO1604"
+  serviceCost: "10000"
+  fare: "0,00"
+  fareType: "PREZZO_FISSO"
+  paymentType: "PREPAGATO"
+  sourceReplanning: "VIAGGIATORE"
+  reasonReplanning: "ALTRO"
+
+otp:
+  enable: true
+  url: "https://maps.dev.aida-labs.it/otp/transmodel/v3"
+
+notification:
+  host: "localhost"
+  port: "9101"

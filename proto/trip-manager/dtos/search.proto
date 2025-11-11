@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package trip;
+
+option go_package = "internal/trip-manager/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message Location {
+  string place_id = 1;
+  double lat = 2;
+  double lon = 3;
+  string displayName = 4;
+}
+
+message TripSearch {
+  Location origin = 1;
+  Location destination = 2;
+  string tripType = 3;
+  google.protobuf.Timestamp date = 4;
+  google.protobuf.Timestamp time = 5;
+  repeated string mode = 6;
+  google.protobuf.Timestamp searchedAt = 7;
+}

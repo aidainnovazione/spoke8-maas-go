@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package trip;
+
+option go_package = "internal/trip-manager/proto/pb";
+
+message Itinerary {
+  int32 id = 1;
+  string start = 2;
+  string end = 3;
+  int32 duration = 4;
+  int32 numberOfTransfers = 5;
+  repeated Leg legs = 6;
+  string created_at = 7;
+  string updated_at = 8;
+  string user = 9;
+  string tenant = 10;
+}
+
+message Leg {
+  int32 duration = 1;
+  double distance = 2;
+  string mode = 3;
+
+  Place from = 4;
+  Place to = 5;
+
+  Schedule start = 6;
+  Schedule end = 7;
+
+  Route route = 8;
+  LegGeometry legGeometry = 9;
+
+  repeated IntermediateStop intermediateStops = 10;
+  repeated Step steps = 11;
+
+  TripOtp trip = 12;
+}
+
+message Place {
+  double lat = 1;
+  double lon = 2;
+  Schedule arrival = 3;
+  Schedule departure = 4;
+  Stop stop = 5;
+}
+
+message Schedule {
+  string scheduledTime = 1;
+}
+
+message Stop {
+  string gtfsId = 1;
+}
+
+message Route {
+  string gtfsId = 1;
+  Agency agency = 2;
+  string longName = 3;
+  string shortName = 4;
+  string color = 5;
+}
+
+message LegGeometry {
+  string points = 1;
+  int32 length = 2;
+}
+
+message IntermediateStop {
+  string name = 1;
+  double lat = 2;
+  double lon = 3;
+}
+
+message Step {
+  string streetName = 1;
+  double distance = 2;
+  double lat = 3;
+  double lon = 4;
+}
+
+message TripOtp {
+  string gtfsId = 1;
+}
+
+message Agency {
+  string id = 1;
+}

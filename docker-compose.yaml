@@ -1,0 +1,44 @@
+services:
+  otp_postgres:
+    image: postgres:17
+    container_name: otp-builder-postgres
+    restart: unless-stopped
+    ports:
+      - "5439:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: otp_builder_db
+    volumes:
+      - otp_postgres_data:/var/lib/postgresql/data
+
+  postgres:
+    image: timescale/timescaledb-ha:pg17-all
+    container_name: trip-manager-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: trip_manager_db
+    ports:
+      - "5438:5432"
+    volumes:
+      - trip_manager_postgres_data:/var/lib/postgresql/data
+
+  notification_postgres:
+    image: timescale/timescaledb-ha:pg17-all
+    container_name: notification_manager_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: notification_manager_db
+    ports:
+      - "5441:5432"
+    volumes:
+      -  notification_manager_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  otp_postgres_data:
+  trip_manager_postgres_data:
+  notification_manager_postgres_data:

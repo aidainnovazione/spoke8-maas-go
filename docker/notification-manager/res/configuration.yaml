@@ -1,0 +1,37 @@
+service:
+  host: ""
+  port: 9100
+  grpcPort: 9101
+  openMsg: "Notification Manager Server Started!"
+
+
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/notification-manager.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+database:
+  type: "postgres"
+  host: "localhost"
+  port: "5441"
+  username: "postgres"
+  password: "postgres"
+  database: "notification_manager_db"
+
+authentication:
+  enabled: true
+  jwksUrl: "http://identity.dev.aida-labs.it/.well-known/jwks"
+  usernameClaim: "name"
+  tenantClaim: "owner"
+  rolesClaim: "roles"
+  idClaim: "id"
+  skipUrls: ["/healh", "/swagger"]
+
+firebase:
+  projectId: "fir-messaging-ad034"
+  credentialsFile: "assets/fir-messaging-ad034-firebase-adminsdk-fbsvc-75d07ba655.json"

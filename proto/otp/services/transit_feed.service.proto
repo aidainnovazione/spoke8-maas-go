@@ -1,0 +1,130 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/otp/proto/pb";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+import "google/protobuf/empty.proto";
+import "otp/dtos/transit_feed.proto";
+import "otp/dtos/file.proto";
+
+service TransitFeedService {
+    // POST
+    rpc CreateTransitFeed (CreateTransitFeedRequest) returns (CreateTransitFeedResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/transit_feed"
+            body: "*"
+        };
+    }
+
+    rpc CreateMultiTransitFeed (CreateMultiTransitFeedRequest) returns (CreateMultiTransitFeedResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/transit_feeds"
+            body: "*"
+        };
+    }
+
+    // GET
+    rpc GetTransitFeedById (GetTransitFeedByIdRequest) returns (TransitFeedResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/transit_feed/{id}"
+        };
+    }
+
+    rpc ListTransitFeed (ListTransitFeedRequest) returns (ListTransitFeedResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/transit_feed"
+        };
+    }
+
+    // UPDATE
+    rpc UpdateTransitFeed (UpdateTransitFeedRequest) returns (UpdateTransitFeedResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/transit_feed/{id}"
+            body: "*"
+        };
+    }
+
+    // DELETE
+    rpc DeleteTransitFeed (DeleteTransitFeedRequest) returns (google.protobuf.Empty) {
+        option (google.api.http) = {
+            delete: "/api/v1/transit_feed/{id}"
+        };
+    }
+
+    rpc UploadFile (TransitFeedFileRequest) returns (TransitFeedFileResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/transit_feed/upload"
+            body: "*"
+        };
+        option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+            consumes: ["multipart/form-data"];
+        };
+    }
+}
+
+message CreateTransitFeedRequest {
+    pb.TransitFeed transitFeed = 1;
+}
+
+message CreateTransitFeedResponse {
+    string message = 1;
+    int32 code = 2;
+}
+
+message TransitFeedResponse {
+    string message = 1;
+    int32 code = 2;
+    pb.TransitFeed transitFeed = 3;
+}
+
+message CreateMultiTransitFeedRequest {
+    repeated pb.TransitFeed transitFeeds = 1;
+}
+
+message CreateMultiTransitFeedResponse {
+    string message = 1;
+    int32 code = 2;
+}
+
+message GetTransitFeedByIdRequest {
+  int32 id = 1;
+}
+
+message ListTransitFeedRequest {
+    int32 id = 1;
+}
+
+message ListTransitFeedResponse {
+    string message = 1;
+    int32 code = 2;
+    repeated pb.TransitFeed transitFeeds = 3;
+}
+
+message UpdateTransitFeedRequest {
+    int32 id = 1;
+    pb.TransitFeed transitFeed = 2;
+}
+
+message UpdateTransitFeedResponse {
+    string message = 1;
+    int32 code = 2;
+}
+
+message DeleteTransitFeedRequest {
+    int32 id = 1;
+}
+
+message TransitFeedFileRequest {
+    pb.File file = 1;
+    string feed_id = 2;
+    string type = 3;
+    string region = 4;
+}
+
+message TransitFeedFileResponse {
+    string filename = 1;
+    string message = 2;
+}

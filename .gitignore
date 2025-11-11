@@ -1,0 +1,13 @@
+.vscode/
+cmd/*/logs/
+cmd/*/netex/
+cmd/*/__debug_bin*
+__debug_bin*
+cmd/otp/netex/
+**_debug**
+dist
+*.http
+
+# Firebase credentials
+**/firebase*.json
+**/*firebase*.json

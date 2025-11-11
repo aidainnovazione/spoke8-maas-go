@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/otp/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+import "otp/dtos/build.proto";
+
+message Instance {
+    int32 id = 1;
+    string name = 2;
+    Build build = 3;
+    Status status = 4;
+    string error = 5;
+    google.protobuf.Timestamp created_at = 6;
+    google.protobuf.Timestamp updated_at = 7;
+    string user = 8;
+    string tenant = 9;
+}

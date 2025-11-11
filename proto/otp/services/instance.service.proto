@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "internal/otp/proto/pb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "otp/dtos/instance.proto";
+import "otp/dtos/build.proto";
+
+service InstanceService {
+    // POST
+    rpc CreateInstance (InstanceRequest) returns (InstanceResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/instance"
+            body: "*"
+        };
+    }
+
+    rpc StartInstance (GetInstanceRequest) returns (InstanceResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/instance/{id}/start"
+            body: "*"
+        };
+    }
+
+    rpc StopInstance (GetInstanceRequest) returns (InstanceResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/instance/{id}/stop"
+            body: "*"
+        };
+    }
+
+    // GET
+    rpc GetInstance (GetInstanceRequest) returns (InstanceResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/instance/{id}"
+        };
+    }
+
+    rpc ListInstances (google.protobuf.Empty) returns (ListInstancesResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/instances"
+        };
+    }
+
+    // PUT
+    rpc UpdateInstance (UpdateInstanceRequest) returns (InstanceResponse) {
+        option (google.api.http) = {
+            put: "/api/v1/instance/{id}"
+            body: "*"
+        };
+    }
+
+    // DELETE
+    rpc DeleteInstance (DeleteInstanceRequest) returns (DeleteinstanceResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/instance/{id}"
+        };
+    }
+}
+
+message InstanceRequest {
+    string name = 1;
+    Build build = 2;
+}
+
+message GetInstanceRequest {
+    int32 id = 1;
+}
+
+message UpdateInstanceRequest {
+    int32 id = 1;
+    Instance instance = 2;
+}
+
+message DeleteInstanceRequest {
+    int32 id = 1;
+}
+
+message InstanceResponse {
+    Instance instance = 1;
+    string message = 2;
+}
+
+message ListInstancesResponse {
+    repeated Instance instances = 1;
+    string message = 2;
+}
+
+message DeleteinstanceResponse {
+    string message = 1;
+}

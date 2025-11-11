@@ -1,0 +1,1150 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "otp/dtos/build.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "OTPBuilderService"
+    },
+    {
+      "name": "InstanceService"
+    },
+    {
+      "name": "TransitFeedService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/build": {
+      "post": {
+        "summary": "POST",
+        "operationId": "OTPBuilderService_CreateBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbBuildConfig"
+            }
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      }
+    },
+    "/api/v1/build/{id}": {
+      "get": {
+        "summary": "GET",
+        "operationId": "OTPBuilderService_GetBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "OTPBuilderService_DeleteBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbDeleteBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      },
+      "put": {
+        "summary": "PUT",
+        "operationId": "OTPBuilderService_UpdateBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OTPBuilderServiceUpdateBuildBody"
+            }
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      }
+    },
+    "/api/v1/build/{id}/start": {
+      "post": {
+        "summary": "POST",
+        "operationId": "OTPBuilderService_StartBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OTPBuilderServiceStartBuildBody"
+            }
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      }
+    },
+    "/api/v1/build/{id}/stop": {
+      "post": {
+        "summary": "POST",
+        "operationId": "OTPBuilderService_StopBuild",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbBuildResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OTPBuilderServiceStopBuildBody"
+            }
+          }
+        ],
+        "tags": [
+          "OTPBuilderService"
+        ]
+      }
+    },
+    "/api/v1/builds": {
+      "get": {
+        "summary": "GET",
+        "operationId": "OTPBuilderService_ListBuilds",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbListBuildsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "OTPBuilderService"
+        ]
+      }
+    },
+    "/api/v1/instance": {
+      "post": {
+        "summary": "POST",
+        "operationId": "InstanceService_CreateInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbInstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbInstanceRequest"
+            }
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      }
+    },
+    "/api/v1/instance/{id}": {
+      "get": {
+        "summary": "GET",
+        "operationId": "InstanceService_GetInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbInstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "InstanceService_DeleteInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbDeleteinstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      },
+      "put": {
+        "summary": "PUT",
+        "operationId": "InstanceService_UpdateInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbInstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InstanceServiceUpdateInstanceBody"
+            }
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      }
+    },
+    "/api/v1/instance/{id}/start": {
+      "post": {
+        "operationId": "InstanceService_StartInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbInstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InstanceServiceStartInstanceBody"
+            }
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      }
+    },
+    "/api/v1/instance/{id}/stop": {
+      "post": {
+        "operationId": "InstanceService_StopInstance",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbInstanceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/InstanceServiceStopInstanceBody"
+            }
+          }
+        ],
+        "tags": [
+          "InstanceService"
+        ]
+      }
+    },
+    "/api/v1/instances": {
+      "get": {
+        "operationId": "InstanceService_ListInstances",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbListInstancesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "InstanceService"
+        ]
+      }
+    },
+    "/api/v1/transit_feed": {
+      "get": {
+        "operationId": "TransitFeedService_ListTransitFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbListTransitFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      },
+      "post": {
+        "summary": "POST",
+        "operationId": "TransitFeedService_CreateTransitFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbCreateTransitFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbCreateTransitFeedRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      }
+    },
+    "/api/v1/transit_feed/upload": {
+      "post": {
+        "operationId": "TransitFeedService_UploadFile",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTransitFeedFileResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbTransitFeedFileRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ],
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/api/v1/transit_feed/{id}": {
+      "get": {
+        "summary": "GET",
+        "operationId": "TransitFeedService_GetTransitFeedById",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbTransitFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      },
+      "delete": {
+        "summary": "DELETE",
+        "operationId": "TransitFeedService_DeleteTransitFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      },
+      "put": {
+        "summary": "UPDATE",
+        "operationId": "TransitFeedService_UpdateTransitFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbUpdateTransitFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TransitFeedServiceUpdateTransitFeedBody"
+            }
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      }
+    },
+    "/api/v1/transit_feeds": {
+      "post": {
+        "operationId": "TransitFeedService_CreateMultiTransitFeed",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pbCreateMultiTransitFeedResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/googlerpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pbCreateMultiTransitFeedRequest"
+            }
+          }
+        ],
+        "tags": [
+          "TransitFeedService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "InstanceServiceStartInstanceBody": {
+      "type": "object"
+    },
+    "InstanceServiceStopInstanceBody": {
+      "type": "object"
+    },
+    "InstanceServiceUpdateInstanceBody": {
+      "type": "object",
+      "properties": {
+        "instance": {
+          "$ref": "#/definitions/pbInstance"
+        }
+      }
+    },
+    "OTPBuilderServiceStartBuildBody": {
+      "type": "object"
+    },
+    "OTPBuilderServiceStopBuildBody": {
+      "type": "object"
+    },
+    "OTPBuilderServiceUpdateBuildBody": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "$ref": "#/definitions/pbBuild"
+        }
+      }
+    },
+    "TransitFeedServiceUpdateTransitFeedBody": {
+      "type": "object",
+      "properties": {
+        "transitFeed": {
+          "$ref": "#/definitions/pbTransitFeed"
+        }
+      }
+    },
+    "googlerpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "pbBuild": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "name": {
+          "type": "string"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "$ref": "#/definitions/pbStatus"
+        },
+        "logs": {
+          "type": "string"
+        },
+        "transitFeeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbTransitFeed"
+          }
+        },
+        "configurations": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "user": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "pbBuildConfig": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "transitFeeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbTransitFeed"
+          }
+        }
+      }
+    },
+    "pbBuildResponse": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "$ref": "#/definitions/pbBuild"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbCreateMultiTransitFeedRequest": {
+      "type": "object",
+      "properties": {
+        "transitFeeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbTransitFeed"
+          }
+        }
+      }
+    },
+    "pbCreateMultiTransitFeedResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "pbCreateTransitFeedRequest": {
+      "type": "object",
+      "properties": {
+        "transitFeed": {
+          "$ref": "#/definitions/pbTransitFeed"
+        }
+      }
+    },
+    "pbCreateTransitFeedResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "pbDeleteBuildResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbDeleteinstanceResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbFile": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "contentType": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "pbInstance": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "name": {
+          "type": "string"
+        },
+        "build": {
+          "$ref": "#/definitions/pbBuild"
+        },
+        "status": {
+          "$ref": "#/definitions/pbStatus"
+        },
+        "error": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "user": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "pbInstanceRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "build": {
+          "$ref": "#/definitions/pbBuild"
+        }
+      }
+    },
+    "pbInstanceResponse": {
+      "type": "object",
+      "properties": {
+        "instance": {
+          "$ref": "#/definitions/pbInstance"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbListBuildsResponse": {
+      "type": "object",
+      "properties": {
+        "builds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbBuild"
+          }
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbListInstancesResponse": {
+      "type": "object",
+      "properties": {
+        "instances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbInstance"
+          }
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbListTransitFeedResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "transitFeeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/pbTransitFeed"
+          }
+        }
+      }
+    },
+    "pbStatus": {
+      "type": "string",
+      "enum": [
+        "BUILD_STATUS_UNSPECIFIED",
+        "COMPLETED",
+        "SCHEDULED",
+        "RUNNING",
+        "PENDING",
+        "FAILED",
+        "STOPPED",
+        "OFF"
+      ],
+      "default": "BUILD_STATUS_UNSPECIFIED"
+    },
+    "pbTransitFeed": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "feedId": {
+          "type": "string"
+        },
+        "snapshotURL": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        },
+        "user": {
+          "type": "string"
+        },
+        "tenant": {
+          "type": "string"
+        }
+      }
+    },
+    "pbTransitFeedFileRequest": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "#/definitions/pbFile"
+        },
+        "feedId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      }
+    },
+    "pbTransitFeedFileResponse": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pbTransitFeedResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "transitFeed": {
+          "$ref": "#/definitions/pbTransitFeed"
+        }
+      }
+    },
+    "pbUpdateTransitFeedResponse": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    }
+  }
+}

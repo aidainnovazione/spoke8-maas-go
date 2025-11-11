@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "internal/notification-manager/proto/pb";
+
+import "google/api/annotations.proto";
+import "google/protobuf/struct.proto";
+import "notification-manager/dtos/notification.proto";
+
+service NotificationService {
+    rpc CreateNotification (CreateNotificationRequest) returns (CreateNotificationResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/notification"
+            body: "*"
+        };
+    }
+
+    rpc GetNotification (GetNotificationRequest) returns (GetNotificationResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/notification/{id}"
+        };
+    }
+
+    rpc ListNotifications (ListNotificationsRequest) returns (ListNotificationsResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/notifications"
+        };
+    }
+
+    rpc SendPushToUser (SendPushRequest) returns (SendPushResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/notification/push"
+            body: "*"
+        };
+    }
+
+    rpc MarkNotificationRead (MarkNotificationReadRequest) returns (MarkNotificationReadResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/notification/{id}/read"
+        };
+    }
+
+    rpc DeleteNotification (DeleteNotificationRequest) returns (DeleteNotificationResponse) {
+      option (google.api.http) = {
+          delete: "/api/v1/notification/{id}"
+      };
+    }
+}
+
+// CreateNotification request
+message CreateNotificationRequest {
+  string user = 1;
+  string tenant = 2;
+  string title = 3;
+  string body = 4;
+  google.protobuf.Struct data = 5;
+}
+
+// CreateNotification response
+message CreateNotificationResponse {
+  Notification notification = 1;
+}
+
+// GetNotification request
+message GetNotificationRequest {
+  int64 id = 1;
+}
+
+// GetNotification response
+message GetNotificationResponse {
+  Notification notification = 1;
+}
+
+// ListNotifications request
+message ListNotificationsRequest {
+  int32 limit = 1;
+  int32 offset = 2;
+}
+
+// ListNotifications response
+message ListNotificationsResponse {
+  repeated Notification notifications = 1;
+}
+
+message SendPushRequest {
+    string user = 1;
+    string tenant = 2;
+    string title = 3;
+    string body = 4;
+    google.protobuf.Struct data = 5;
+}
+
+message SendPushResponse {
+    bool success = 1;
+}
+
+message MarkNotificationReadRequest {
+  int64 id = 1;
+}
+
+message MarkNotificationReadResponse {
+  bool success = 1;
+}
+
+message DeleteNotificationRequest {
+  int64 id = 1;
+}
+
+message DeleteNotificationResponse {
+  bool success = 1;
+}

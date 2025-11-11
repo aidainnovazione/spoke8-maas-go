@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package user_token;
+
+option go_package = "internal/notification-manager/proto/pb";
+
+import "notification-manager/dtos/user_token.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+service UserTokenService {
+    rpc CreateUserToken (CreateUserTokenRequest) returns (CreateUserTokenResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/user_token"
+            body: "*"
+        };
+    }
+
+    rpc ListUserTokens (ListUserTokensRequest) returns (ListUserTokensResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/user_tokens"
+        };
+    }
+
+    rpc DeleteAllUserTokens (google.protobuf.Empty) returns (DeleteAllUserTokensResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/user_token"
+        };
+    }
+}
+
+// CreateUserToken request
+message CreateUserTokenRequest {
+  string token = 1;
+  string platform = 2;
+}
+
+// CreateUserToken response
+message CreateUserTokenResponse {
+  UserToken user_token = 1;
+}
+
+// ListUserTokens request
+message ListUserTokensRequest {
+  int32 limit = 1;
+}
+
+// ListUserTokens response
+message ListUserTokensResponse {
+  repeated UserToken tokens = 1;
+}
+
+// DeleteAllUserTokens response
+message DeleteAllUserTokensResponse {
+  bool success = 1;
+}

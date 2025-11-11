@@ -1,0 +1,95 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "internal/otp/repository/migrations"
+    queries: "internal/otp/repository/queries"
+    gen:
+      go:
+        out: "internal/otp/repository"
+        package: "repository"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true
+            nullable: true
+          - db_type: "text"
+            go_type:
+              type: "string"
+          - db_type: "text"
+            go_type:
+              type: "string"
+              pointer: true
+            nullable: true
+
+  - engine: "postgresql"
+    schema: "internal/trip-manager/repository/migrations"
+    queries: "internal/trip-manager/repository/queries"
+    gen:
+      go:
+        out: "internal/trip-manager/repository"
+        package: "repository"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true
+            nullable: true
+          - db_type: "text"
+            go_type:
+              type: "string"
+          - db_type: "text"
+            go_type:
+              type: "string"
+              pointer: true
+            nullable: true
+          - db_type: "jsonb"
+            go_type:
+              import: "encoding/json"
+              type: "RawMessage"
+  - engine: "postgresql"
+    schema: "internal/notification-manager/repository/migrations"
+    queries: "internal/notification-manager/repository/queries"
+    gen:
+      go:
+        out: "internal/notification-manager/repository"
+        package: "repository"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true
+            nullable: true
+          - db_type: "text"
+            go_type:
+              type: "string"
+          - db_type: "text"
+            go_type:
+              type: "string"
+              pointer: true
+            nullable: true
+          - db_type: "jsonb"
+            go_type:
+              import: "encoding/json"
+              type: "RawMessage"

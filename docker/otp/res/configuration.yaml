@@ -1,0 +1,55 @@
+service:
+  host: ""
+  port: 9090
+  grpcPort: 9091
+  openMsg: "OTP Builder Server Started!"
+
+
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/otp.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+database:
+  type: "postgres"
+  host: "localhost"
+  port: "5439"
+  username: "postgres"
+  password: "postgres"
+  database: "otp_builder_db"
+
+authentication:
+  enabled: true
+  jwksUrl: "http://identity.dev.aida-labs.it/.well-known/jwks"
+  usernameClaim: "name"
+  tenantClaim: "owner"
+  rolesClaim: "roles"
+  skipUrls: ["/healh", "/swagger"]
+
+minio:
+  host: "localhost"
+  port: 9000
+  accessKeyId: "minio"
+  secretAccessKey: "password"
+  useSsl: false
+
+otp:
+  baseDir: "./netex"
+  workingDir: "NETEX_CAMPANIA"
+  jarName: "otp-shaded-2.7.0.jar"
+  download:
+    url: "https://www.cciss.it/nap/public/api/export/507260456/IT-CCISS-NeTEx_L2_ITF3_507260456_2025_07_26_09_22_41.xml.zip"
+    fileName: "IT-CCISS-NeTEx_L2_ITF3_507260456_2025_07_26_09_22_41.xml.zip"
+
+kubernetes:
+  kubeConfig: "C:/Users/IsaiaBarzoi/.kube/config"
+  namespace: "spoke8"
+  port: 8080
+  clusterDomain: "svc.cluster.local"
+  scheme: "http"
+  filePath: "C:/Users/IsaiaBarzoi/Documents/Progetti/maas-go/cmd/otp/res/instance.yaml"

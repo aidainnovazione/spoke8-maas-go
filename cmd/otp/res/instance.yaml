@@ -1,0 +1,83 @@
+# Source: instance/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otp-config
+  labels:
+    app: otp2
+data:
+  build-config.json: |
+    {
+      "graph": "https://persistence.dev.aida-labs.it/otp/test/graph.obj",
+      "streetGraph": "https://persistence.dev.aida-labs.it/otp/streetGraph.obj"
+    }
+---
+# Source: instance/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: release-name-open-trip-planner
+  labels:
+    app.kubernetes.io/name: open-trip-planner
+    app.kubernetes.io/instance: release-name
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: open-trip-planner
+    app.kubernetes.io/instance: release-name
+---
+# Source: instance/templates/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: release-name-open-trip-planner
+  labels:
+    app.kubernetes.io/name: open-trip-planner
+    app.kubernetes.io/instance: release-name
+---
+# Source: instance/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-name-open-trip-planner
+  labels:
+    app.kubernetes.io/name: open-trip-planner
+    app.kubernetes.io/instance: release-name
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: open-trip-planner
+      app.kubernetes.io/instance: release-name
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: open-trip-planner
+        app.kubernetes.io/instance: release-name
+    spec:
+      serviceAccountName: release-name-open-trip-planner
+      containers:
+        - name: open-trip-planner
+          image: docker.io/opentripplanner/opentripplanner:2.7.0
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xmx2g"
+          args: ["--load", "--serve"]
+          ports:
+            - name: http
+              containerPort: 8080
+          volumeMounts:
+            - mountPath: /var/opentripplanner/build-config.json
+              name: otp-config
+              subPath: build-config.json
+      volumes:
+        - name: otp-config
+          configMap:
+            name: otp-config
+---

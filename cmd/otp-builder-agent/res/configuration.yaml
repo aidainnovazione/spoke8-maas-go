@@ -1,0 +1,41 @@
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/otp.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+mqtt:
+  schema: "tcp"
+  host: "localhost"
+  port: "1883"
+  qos: 0
+  keepAlive: "1m"
+  pingTimeout: "10s"
+  clientId: "otp-builder-agent"
+  credentialsRetryTime: "10s"
+  credentialsRetryWait: "5s"
+  skipCertVerify: true
+  authMode: "none"
+  username: ""
+  password: ""
+  baseTopic: "#"
+
+minio:
+  host: "localhost"
+  port: 9000
+  accessKeyId: "minioadmin"
+  secretAccessKey: "minioadmin"
+  useSsl: false
+
+agent:
+  id: "agent-campania-1"
+
+otp:
+  baseDir: "./netex"
+  buildStreet: false
+  jarName: "otp-shaded-2.7.0.jar"
+  production: false 

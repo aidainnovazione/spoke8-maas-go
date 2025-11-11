@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+
+# This is an example .goreleaser.yml file with some sensible defaults.
+# Make sure to check the documentation at https://goreleaser.com
+dist: dist
+before:
+  hooks:
+    # You may remove this if you don't use go modules.
+    - go mod tidy
+builds:
+  - id: "trip-manager"
+    main: ./cmd/trip-manager/
+    binary: trip-manager/trip-manager
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X maas-go.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+    goarch:
+      - amd64
+  - id: "otp"
+    main: ./cmd/otp/
+    binary: otp/otp
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X maas-go.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+    goarch:
+      - amd64
+  - id: "otp-builder-agent"
+    main: ./cmd/otp-builder-agent/
+    binary: otp-builder-agent/otp-builder-agent
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X maas-go.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+    goarch:
+      - amd64
+  - id: "notification-manager"
+    main: ./cmd/notification-manager/
+    binary: notification-manager/notification-manager
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X maas-go.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+    goarch:
+      - amd64
+
+
+dockers:
+  - id: trip-manager
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/trip-manager/Dockerfile
+    ids:
+      - trip-manager
+    extra_files:
+      - docker/trip-manager/res
+      - docker/trip-manager/assets
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates: 
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/trip-manager:{{ .Version }}
+  - id: otp
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/otp/Dockerfile
+    ids:
+      - otp
+    extra_files:
+      - docker/otp/res
+      - docker/otp/assets
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates: 
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/otp:{{ .Version }}
+  - id: otp-builder-agent
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/otp-builder-agent/Dockerfile
+    ids:
+      - otp-builder-agent
+    extra_files:
+      - docker/otp-builder-agent/res
+      - docker/otp-builder-agent/netex
+      - dist/otp-builder-agent_linux_amd64_v1/otp-builder-agent/otp-builder-agent
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates: 
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/otp-builder-agent:{{ .Version }}
+  - id: notification-manager
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/notification-manager/Dockerfile
+    ids:
+      - notification-manager
+    extra_files:
+      - docker/notification-manager/res
+      - docker/notification-manager/assets
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates:
+      - ai-artifactory.westeurope.cloudapp.azure.com:{{ if not (contains .Version "dev") }}18081{{else}}18080{{end}}/maas/notification-manager:{{ .Version }}
+
+release:
+  mode: keep-existing
+  disable: true

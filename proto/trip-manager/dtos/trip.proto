@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package trip;
+
+option go_package = "internal/trip-manager/proto/pb";
+
+import "google/protobuf/timestamp.proto";
+
+message ComplementaryService {
+  string complementaryServiceProgressiveId = 1;
+  string description = 2;
+  string fareType = 3;
+  string paymentType = 4;
+  string cost = 5;
+  string position = 6;
+  google.protobuf.Timestamp startTimestamp = 7;
+  google.protobuf.Timestamp endTimestamp = 8;
+}
+
+message Coordinates {
+  string latitude = 1;
+  string longitude = 2;
+}
+
+message SharingStationBase {
+  string departureStallId = 1;
+  string arrivalStallId = 2;
+}
+
+message SharingParking {
+  string departureFacilityRefId = 1;
+  Coordinates departureCoordinates = 2;
+  Coordinates arrivalCoordinates = 3;
+  string arrivalFacilityRefId = 4;
+}
+
+message StopTime {
+  string id = 1;
+  google.protobuf.Timestamp arrivalTimestamp = 2;
+  google.protobuf.Timestamp departureTimestamp = 3;
+}
+
+message NetexLeg {
+  string vehicleId = 1;
+  string rideId = 2;
+  string operatorId = 3;
+  string lineId = 4;
+  StopTime arrivalStop = 5;
+  StopTime departureStop = 6;
+}
+
+message SharingLeg {
+  string operatorId = 1;
+  string vehicleId = 2;
+  string vehicleType = 3;
+  google.protobuf.Timestamp departureTimestamp = 4;
+  SharingStationBase stationBase = 5;
+  Coordinates departureCoordinates = 6;
+  Coordinates destinationCoordinates = 7;
+  SharingParking parking = 8;
+}
+
+message Routes {
+  string alertThreshold = 1;
+  string progressiveLegId = 2;
+  SharingLeg sharingLeg = 3;
+  NetexLeg netexLeg = 4;
+}
+
+message RouteGroup {
+  string fare = 1;
+  string fareType = 2;
+  string paymentType = 3;
+  string progressiveLegIdentifier = 4;
+  repeated Routes routes = 5;
+}
+
+message Trip {
+  int32 id = 1;
+  string tripId = 2;
+  string replanningReason = 3;
+  string replanningSource = 4;
+  string tripProgressiveNumber = 5;
+  string tripStatus = 6;
+  string travelerId = 7;
+  string travelerType = 8;
+  string napVersion = 9;
+  string serviceCost = 10;
+  google.protobuf.Timestamp tripStartTimestamp = 11;
+  google.protobuf.Timestamp tripEndTimestamp = 12;
+  repeated ComplementaryService complementaryServices = 13;
+  repeated RouteGroup routeGroups = 14;
+}
